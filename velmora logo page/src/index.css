@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@200;300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* Custom utility classes */
+.font-serif-luxury {
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+}
+.font-garamond {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+.font-sans-clean {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Golden metallic gradients */
+.text-gold-metallic {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #ffeeb8 20%,
+    #dfba6b 40%,
+    #c29c47 60%,
+    #e8d08d 80%,
+    #a88532 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 6px rgba(194, 156, 71, 0.4));
+}
+
+.text-gold-bright {
+  background: linear-gradient(
+    90deg,
+    #ffeaa7 0%,
+    #ffd56b 50%,
+    #ffeaa7 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Cinematic light ray effects */
+.light-ray {
+  background: radial-gradient(
+    ellipse at top,
+    rgba(194, 156, 71, 0.15) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+.gold-glow {
+  box-shadow: 0 0 35px 2px rgba(194, 156, 71, 0.25);
+}
+
+.gold-glow-lg {
+  box-shadow: 0 0 60px 10px rgba(194, 156, 71, 0.35);
+}
+
+.gold-border-glow {
+  border-color: rgba(194, 156, 71, 0.3);
+  box-shadow: inset 0 0 15px rgba(194, 156, 71, 0.15), 0 0 15px rgba(194, 156, 71, 0.1);
+}
+
+/* Shimmer animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+.shimmer-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 12, 12, 0.95) 0%,
+    rgba(28, 24, 16, 0.98) 50%,
+    rgba(12, 12, 12, 0.95) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 12s infinite linear;
+}
+
+/* Custom golden sparkle animations */
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8) translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-10px);
+  }
+}
+
+.animate-sparkle-slow {
+  animation: sparkle 6s infinite ease-in-out;
+}
+
+.animate-sparkle-fast {
+  animation: sparkle 4s infinite ease-in-out;
+}
+
+/* Pulse portal ring */
+@keyframes portal-ring {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.03);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 15px rgba(194, 156, 71, 0.6));
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.7;
+  }
+}
+
+.animate-portal {
+  animation: portal-ring 25s infinite linear;
+}
+
+/* Slow rotating circle */
+@keyframes rotate-clockwise {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes rotate-counter-clockwise {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-rotate-cw {
+  animation: rotate-clockwise 40s infinite linear;
+}
+.animate-rotate-ccw {
+  animation: rotate-counter-clockwise 50s infinite linear;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #c29c47;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #dfba6b;
+}
+

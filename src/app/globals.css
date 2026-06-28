@@ -1,0 +1,1248 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050608;
+  --foreground: #F5F8FF;
+  --primary-glow: #F8E7C5;
+  --accent-gold: #D8B36A;
+  --soft-blue: #A7D8FF;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gold: var(--accent-gold);
+  --color-glow: var(--primary-glow);
+  --color-blue: var(--soft-blue);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+body {
+  background-color: #050608;
+  color: #F5F8FF;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(10, 12, 16, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+.glass-panel-gold {
+  background: rgba(20, 18, 14, 0.4);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(216, 179, 106, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(216, 179, 106, 0.05);
+}
+
+/* Glowing text effects */
+.glow-text-gold {
+  text-shadow: 0 0 10px rgba(216, 179, 106, 0.3), 0 0 20px rgba(216, 179, 106, 0.15);
+}
+
+.glow-text-white {
+  text-shadow: 0 0 10px rgba(245, 248, 255, 0.4), 0 0 20px rgba(245, 248, 255, 0.15);
+}
+
+/* Page Texture */
+.paper-texture {
+  background-color: #f4ecd8;
+  background-image: 
+    radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 0);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+/* Hide Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(216, 179, 106, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 179, 106, 0.6);
+}
+
+/* Glowing energy portal animation */
+@keyframes portalPulse {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.6;
+    box-shadow: 0 0 30px rgba(216, 179, 106, 0.2), inset 0 0 20px rgba(216, 179, 106, 0.2);
+  }
+  50% {
+    transform: scale(1.05) rotate(180deg);
+    opacity: 0.9;
+    box-shadow: 0 0 50px rgba(167, 216, 255, 0.4), inset 0 0 40px rgba(216, 179, 106, 0.4);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 0.6;
+    box-shadow: 0 0 30px rgba(216, 179, 106, 0.2), inset 0 0 20px rgba(216, 179, 106, 0.2);
+  }
+}
+
+.portal-glow {
+  animation: portalPulse 8s infinite linear;
+}
+
+/* Hologram Scanning Lines Effect */
+.hologram-grid {
+  background-image: linear-gradient(
+    rgba(167, 216, 255, 0.05) 1px,
+    transparent 1px
+  );
+  background-size: 100% 4px;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.hologram-scanner {
+  position: relative;
+  overflow: hidden;
+}
+
+.hologram-scanner::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(167, 216, 255, 0) 0%,
+    rgba(167, 216, 255, 0.15) 10%,
+    rgba(167, 216, 255, 0) 20%
+  );
+  animation: scanline 4s linear infinite;
+}
+
+/* Custom Cursor Spotlight */
+.cursor-spotlight {
+  pointer-events: none;
+  background: radial-gradient(
+    600px circle at var(--x, 0px) var(--y, 0px),
+    rgba(216, 179, 106, 0.03),
+    transparent 80%
+  );
+}
+
+/* Page flip 3D transition */
+.book-wrapper {
+  perspective: 1500px;
+}
+
+.book-card {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-page-front, .book-page-back {
+  backface-visibility: hidden;
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+}
+
+.book-page-back {
+  transform: rotateY(180deg);
+}
+
+.animate-pulse-slow {
+  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 3D Electric Cards Theme variables */
+:root {
+  --electric-1-border: #cbd5e1;
+  --electric-1-light: #f1f5f9;
+  --gradient-1: rgba(203, 213, 225, 0.15);
+
+  --electric-2-border: #D8B36A;
+  --electric-2-light: #F8E7C5;
+  --gradient-2: rgba(216, 179, 106, 0.25);
+
+  --electric-3-border: #48c4dd;
+  --electric-3-light: #A7D8FF;
+  --gradient-3: rgba(72, 196, 221, 0.25);
+
+  --electric-4-border: #dd48c4;
+  --electric-4-light: #f8daf7;
+  --gradient-4: rgba(221, 72, 196, 0.25);
+  
+  --color-neutral-900: #050608;
+}
+
+.svg-container {
+  position: absolute;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+/* Dynamic Electric Card CSS Classes */
+.electric-card-wrapper {
+  padding: 2px;
+  border-radius: 12px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.electric-inner-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.electric-border-layer {
+  border-radius: 12px;
+  padding-right: 4px;
+  padding-bottom: 4px;
+  width: 100%;
+  height: 100%;
+}
+
+.electric-card-main {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  margin-top: -4px;
+  margin-left: -4px;
+}
+
+.electric-glow-layer-1 {
+  border-radius: 12px;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  filter: blur(1px);
+}
+
+.electric-glow-layer-2 {
+  border-radius: 12px;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  filter: blur(4px);
+}
+
+.electric-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 12px;
+  opacity: 0.8;
+  mix-blend-mode: overlay;
+  transform: scale(1.05);
+  filter: blur(12px);
+}
+
+.electric-bg-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 12px;
+  filter: blur(28px);
+  transform: scale(1.05);
+  opacity: 0.25;
+  z-index: -1;
+}
+
+/* Tier specific style bindings */
+.electric-tier-1 {
+  background: linear-gradient(-30deg, var(--gradient-1), transparent, var(--gradient-1)),
+    linear-gradient(to bottom, var(--color-neutral-900), var(--color-neutral-900));
+}
+.electric-tier-1:hover {
+  transform: rotateY(-12deg) rotateX(8deg) scale(1.03);
+}
+.electric-tier-1 .electric-border-layer {
+  border: 2px solid rgba(203, 213, 225, 0.4);
+}
+.electric-tier-1 .electric-card-main {
+  border: 2px solid var(--electric-1-border);
+  filter: url(#turbulent-1);
+}
+.electric-tier-1 .electric-glow-layer-1 {
+  border: 2px solid rgba(203, 213, 225, 0.5);
+}
+.electric-tier-1 .electric-glow-layer-2 {
+  border: 2px solid var(--electric-1-light);
+}
+.electric-tier-1 .electric-bg-glow {
+  background: linear-gradient(-30deg, var(--electric-1-light), transparent, var(--electric-1-border));
+}
+
+.electric-tier-2 {
+  background: linear-gradient(-30deg, var(--gradient-2), transparent, var(--gradient-2)),
+    linear-gradient(to bottom, var(--color-neutral-900), var(--color-neutral-900));
+}
+.electric-tier-2:hover {
+  transform: rotateY(12deg) rotateX(8deg) scale(1.03);
+}
+.electric-tier-2 .electric-border-layer {
+  border: 2px solid rgba(216, 179, 106, 0.4);
+}
+.electric-tier-2 .electric-card-main {
+  border: 2px solid var(--electric-2-border);
+  filter: url(#turbulent-2);
+}
+.electric-tier-2 .electric-glow-layer-1 {
+  border: 2px solid rgba(216, 179, 106, 0.5);
+}
+.electric-tier-2 .electric-glow-layer-2 {
+  border: 2px solid var(--electric-2-light);
+}
+.electric-tier-2 .electric-bg-glow {
+  background: linear-gradient(-30deg, var(--electric-2-light), transparent, var(--electric-2-border));
+}
+
+.electric-tier-3 {
+  background: linear-gradient(-30deg, var(--gradient-3), transparent, var(--gradient-3)),
+    linear-gradient(to bottom, var(--color-neutral-900), var(--color-neutral-900));
+}
+.electric-tier-3:hover {
+  transform: rotateY(-12deg) rotateX(-8deg) scale(1.03);
+}
+.electric-tier-3 .electric-border-layer {
+  border: 2px solid rgba(72, 196, 221, 0.4);
+}
+.electric-tier-3 .electric-card-main {
+  border: 2px solid var(--electric-3-border);
+  filter: url(#turbulent-3);
+}
+.electric-tier-3 .electric-glow-layer-1 {
+  border: 2px solid rgba(72, 196, 221, 0.5);
+}
+.electric-tier-3 .electric-glow-layer-2 {
+  border: 2px solid var(--electric-3-light);
+}
+.electric-tier-3 .electric-bg-glow {
+  background: linear-gradient(-30deg, var(--electric-3-light), transparent, var(--electric-3-border));
+}
+
+.electric-tier-4 {
+  background: linear-gradient(-30deg, var(--gradient-4), transparent, var(--gradient-4)),
+    linear-gradient(to bottom, var(--color-neutral-900), var(--color-neutral-900));
+}
+.electric-tier-4:hover {
+  transform: rotateY(12deg) rotateX(-8deg) scale(1.03);
+}
+.electric-tier-4 .electric-border-layer {
+  border: 2px solid rgba(221, 72, 196, 0.4);
+}
+.electric-tier-4 .electric-card-main {
+  border: 2px solid var(--electric-4-border);
+  filter: url(#turbulent-2);
+}
+.electric-tier-4 .electric-glow-layer-1 {
+  border: 2px solid rgba(221, 72, 196, 0.5);
+}
+.electric-tier-4 .electric-glow-layer-2 {
+  border: 2px solid var(--electric-4-light);
+}
+.electric-tier-4 .electric-bg-glow {
+  background: linear-gradient(-30deg, var(--electric-4-light), transparent, var(--electric-4-border));
+}
+
+.electric-card-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+/* Uiverse.io Joe-Watson-SBF Button Style */
+.uiverse-btn {
+  background: transparent;
+  border: none;
+  position: relative;
+  transition: 0.5s ease;
+  cursor: pointer;
+  z-index: 1;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uiverse-btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: #ffc506;
+  transition: 0.5s ease;
+}
+
+.uiverse-btn:hover,
+.uiverse-btn.active {
+  color: #1e1e2b !important;
+}
+
+.uiverse-btn:hover::before,
+.uiverse-btn.active::before {
+  width: 100%;
+}
+
+.uiverse-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 0;
+  width: 100%;
+  background-color: #ffc506;
+  transition: 0.4s ease;
+  z-index: -1;
+}
+
+.uiverse-btn:hover::after {
+  height: 100%;
+  transition-delay: 0.4s;
+}
+
+.uiverse-btn.active::after {
+  height: 100%;
+}
+
+/* From Uiverse.io by MuhammadHasann - Custom for Streak Sync Button */ 
+.streak-sync-btn {
+  position: relative;
+  padding: 13px 35px;
+  background: #f5ddb7;
+  font-size: 11px;
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.25em;
+  font-weight: 900;
+  color: #181818;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4), inset 2px 2px 10px rgba(255, 255, 255, 0.7);
+  transition: all .3s ease-in-out;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.streak-sync-btn .icon-1 {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 0px;
+  height: auto;
+  transition: all .5s ease-in-out;
+  z-index: -1;
+}
+
+.streak-sync-btn .icon-2 {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 0px;
+  height: auto;
+  transition: all .5s ease-in-out;
+  z-index: -2;
+}
+
+.streak-sync-btn .icon-3 {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 0px;
+  height: auto;
+  transition: all .5s ease-in-out;
+  z-index: -2;
+}
+
+.streak-sync-btn .icon-4 {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 0px;
+  height: auto;
+  transition: all .5s ease-in-out;
+  z-index: -2;
+}
+
+.streak-sync-btn .icon-5 {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 0px;
+  height: auto;
+  transition: all .5s ease-in-out;
+  z-index: -2;
+}
+
+.streak-sync-btn:not(:disabled):hover {
+  padding: 13px 25px;
+  border-radius: 8px 8px 24px 24px;
+  background: #f8e7c5;
+}
+
+.streak-sync-btn:not(:disabled):hover .icon-1 {
+  top: -180px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 50px;
+  height: auto;
+  animation: inIcon1 1s ease .45s forwards;
+}
+
+@keyframes inIcon1 {
+  0% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+  25% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(5deg);
+  }
+  50% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(1deg);
+  }
+  65% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(3deg);
+  }
+  100% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+}
+
+.streak-sync-btn:not(:disabled):hover .icon-2 {
+  position: absolute;
+  top: -150px;
+  left: 80%;
+  transform: translate(-50%, 0);
+  width: 60px;
+  height: auto;
+  animation: inIcon2 1s ease .45s forwards;
+}
+
+@keyframes inIcon2 {
+  0% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+  35% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(10deg);
+  }
+  50% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(4deg);
+  }
+  80% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(5deg);
+  }
+  100% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+}
+
+.streak-sync-btn:not(:disabled):hover .icon-3 {
+  position: absolute;
+  top: -100px;
+  left: 20%;
+  transform: translate(-50%, 0);
+  width: 48px;
+  height: auto;
+  animation: inIcon3 1s ease .45s forwards;
+}
+
+@keyframes inIcon3 {
+  0% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+  35% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(-2deg);
+  }
+  100% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+}
+
+.streak-sync-btn:not(:disabled):hover .icon-4 {
+  position: absolute;
+  top: -210px;
+  left: 10%;
+  transform: translate(-50%, 0);
+  width: 64px;
+  height: auto;
+  animation: inIcon4 1s ease .45s forwards;
+}
+
+@keyframes inIcon4 {
+  0% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+  40% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(-3deg);
+  }
+  100% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+}
+
+.streak-sync-btn:not(:disabled):hover .icon-5 {
+  position: absolute;
+  top: -240px;
+  left: 90%;
+  transform: translate(-50%, 0);
+  width: 64px;
+  height: auto;
+  animation: inIcon5 1s ease .45s forwards;
+}
+
+@keyframes inIcon5 {
+  0% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+  35% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(-3deg);
+  }
+  100% {
+    transform-origin: 0 100%;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+}
+
+.fil-leaf-1 {
+  fill: #7B9B3A
+}
+
+.fil-leaf-2 {
+  fill: #556729;
+  fill-rule: nonzero
+}
+
+.fil-leaf-3 {
+  fill: #556729
+}
+
+.fil-leaf-4 {
+  fill: #3C4819
+}
+
+.fil-leaf-5 {
+  fill: #3C4819
+}
+
+/* Velmora Logo Intro Page Styles */
+.font-serif-luxury {
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+}
+.font-garamond {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+.font-sans-clean {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.text-gold-metallic {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #ffeeb8 20%,
+    #dfba6b 40%,
+    #c29c47 60%,
+    #e8d08d 80%,
+    #a88532 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 6px rgba(194, 156, 71, 0.4));
+}
+
+.text-gold-bright {
+  background: linear-gradient(
+    90deg,
+    #ffeaa7 0%,
+    #ffd56b 50%,
+    #ffeaa7 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.light-ray {
+  background: radial-gradient(
+    ellipse at top,
+    rgba(194, 156, 71, 0.15) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+.gold-glow {
+  box-shadow: 0 0 35px 2px rgba(194, 156, 71, 0.25);
+}
+
+.gold-glow-lg {
+  box-shadow: 0 0 60px 10px rgba(194, 156, 71, 0.35);
+}
+
+.gold-border-glow {
+  border-color: rgba(194, 156, 71, 0.3);
+  box-shadow: inset 0 0 15px rgba(194, 156, 71, 0.15), 0 0 15px rgba(194, 156, 71, 0.1);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+.shimmer-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 12, 12, 0.95) 0%,
+    rgba(28, 24, 16, 0.98) 50%,
+    rgba(12, 12, 12, 0.95) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 12s infinite linear;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8) translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-10px);
+  }
+}
+
+.animate-sparkle-slow {
+  animation: sparkle 6s infinite ease-in-out;
+}
+
+.animate-sparkle-fast {
+  animation: sparkle 4s infinite ease-in-out;
+}
+
+@keyframes portal-ring {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.03);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 15px rgba(194, 156, 71, 0.6));
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.7;
+  }
+}
+
+.animate-portal {
+  animation: portal-ring 25s infinite linear;
+}
+
+@keyframes rotate-clockwise {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes rotate-counter-clockwise {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-rotate-cw {
+  animation: rotate-clockwise 40s infinite linear;
+}
+.animate-rotate-ccw {
+  animation: rotate-counter-clockwise 50s infinite linear;
+}
+
+.glassmorphic-dark {
+  background: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(194, 156, 71, 0.15);
+}
+
+/* Velmora Custom Animated Button from Uiverse.io by Matilemak */
+.otp-animated-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 36px;
+  border: 2px solid #C5A059;
+  font-size: 14px;
+  background-color: transparent;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: #C5A059;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 0 10px rgba(197, 160, 89, 0.1);
+}
+
+.otp-animated-button > svg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  z-index: 9;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.otp-animated-button .arr-1 {
+  right: 24px;
+  color: #C5A059;
+}
+
+.otp-animated-button .arr-2 {
+  left: -25%;
+  color: #0A0A0A;
+}
+
+.otp-animated-button .circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background-color: #C5A059;
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.otp-animated-button .text-content {
+  position: relative;
+  z-index: 1;
+  transform: translateX(-12px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.otp-animated-button:hover:not(:disabled) {
+  box-shadow: 0 0 30px rgba(197, 160, 89, 0.5);
+  color: #0A0A0A;
+  border-radius: 12px;
+}
+
+.otp-animated-button:hover:not(:disabled) .arr-1 {
+  right: -25%;
+}
+
+.otp-animated-button:hover:not(:disabled) .arr-2 {
+  left: 24px;
+}
+
+.otp-animated-button:hover:not(:disabled) .text-content {
+  transform: translateX(12px);
+}
+
+.otp-animated-button:hover:not(:disabled) .circle {
+  width: 520px;
+  height: 520px;
+  opacity: 1;
+}
+
+.otp-animated-button:active:not(:disabled) {
+  scale: 0.95;
+  box-shadow: 0 0 15px rgba(197, 160, 89, 0.7);
+}
+
+.otp-animated-button:disabled {
+  border-color: #1F1F1F;
+  color: #555555;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.otp-animated-button:disabled .arr-1 {
+  color: #555555;
+}
+
+.otp-animated-button:disabled .arr-2 {
+  display: none;
+}
+
+.otp-animated-button:disabled .circle {
+  display: none;
+}
+
+.otp-animated-button:disabled .text-content {
+  transform: none;
+}
+
+/* Custom MaheepTulsian Social Buttons for Velmora */
+.social-btn-uiverse {
+  cursor: pointer;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative;
+  width: 100%;
+  height: 3.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30px;
+  z-index: 10;
+  background-size: 400%;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.social-btn-uiverse:hover:not(:disabled) {
+  background-size: 100%;
+  filter: brightness(115%);
+  transform: translateY(-2px);
+  border-bottom: 4px solid rgba(255, 255, 255, 0.2);
+}
+
+.social-btn-uiverse:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+  filter: brightness(95%);
+}
+
+.social-btn-uiverse::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: -4px;
+  right: -4px;
+  background-size: 400%;
+  z-index: -10;
+  border-radius: 35px;
+  transition: all 0.5s ease-in-out;
+  opacity: 0.6;
+}
+
+.social-btn-uiverse:hover:not(:disabled)::before {
+  filter: blur(16px);
+  opacity: 0.85;
+  background-size: 10%;
+}
+
+.social-btn-uiverse:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  border-bottom: none !important;
+}
+
+.social-btn-uiverse:disabled::before {
+  display: none;
+}
+
+.social-btn-uiverse.google {
+  background-image: linear-gradient(135deg, #E6AF2E 10%, #C5A059 30%, #8F6B29 90%);
+}
+.social-btn-uiverse.google::before {
+  background-image: linear-gradient(135deg, #E6AF2E 10%, #C5A059 30%, #8F6B29 90%);
+}
+
+.social-btn-uiverse.apple {
+  background-image: linear-gradient(135deg, #5A5A5A 10%, #2A2A2A 30%, #121212 90%);
+}
+.social-btn-uiverse.apple::before {
+  background-image: linear-gradient(135deg, #5A5A5A 10%, #2A2A2A 30%, #121212 90%);
+}
+
+.social-btn-uiverse.github {
+  background-image: linear-gradient(135deg, #3F3F3F 10%, #1C1C1C 30%, #080808 90%);
+}
+.social-btn-uiverse.github::before {
+  background-image: linear-gradient(135deg, #3F3F3F 10%, #1C1C1C 30%, #080808 90%);
+}
+
+.social-btn-uiverse.facebook {
+  background-image: linear-gradient(135deg, #3B5998 10%, #293E6A 30%, #16223B 90%);
+}
+.social-btn-uiverse.facebook::before {
+  background-image: linear-gradient(135deg, #3B5998 10%, #293E6A 30%, #16223B 90%);
+}
+
+/* Explore Genres Portal Scanline Animation */
+.portal-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(216, 179, 106, 0.8), transparent);
+  animation: scan-vertical 2.5s linear infinite;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+@keyframes scan-vertical {
+  0% { top: 0%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Velmora Ambient Mute Button - Custom KhaledMatalkah Uiverse style */
+@keyframes mute-button-floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes mute-button-particles {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(120px, 30px);
+    opacity: 0;
+  }
+}
+
+.mute-uiverse-btn {
+  position: relative;
+  background: rgba(10, 10, 10, 0.7);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(216, 179, 106, 0.4);
+  border-radius: 9999px;
+  color: #F5F8FF;
+  padding: 8px 18px;
+  box-shadow: 0 0 0 0 rgba(216, 179, 106, 0.4);
+  animation: mute-button-floating 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  z-index: 10;
+  overflow: visible;
+}
+
+.mute-uiverse-btn::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 9999px;
+  box-shadow: 0 0 15px rgba(216, 179, 106, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  width: 4px;
+  height: 4px;
+  background: #D8B36A;
+  animation: mute-button-particles 2s infinite;
+}
+
+.mute-uiverse-btn:hover {
+  color: #D8B36A;
+  border-color: #D8B36A;
+  box-shadow: 0 0 0 8px rgba(216, 179, 106, 0.15);
+  transform: scale(1.03);
+}
+
+.mute-uiverse-btn:hover::before {
+  opacity: 1;
+}
+
+/* MEET AI LIBRARIAN Button - Custom MuhammadHasann Uiverse Style */
+.librarian-uiverse-btn {
+  position: relative;
+  padding: 12px 36px;
+  background: #D8B36A;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #050608;
+  cursor: pointer;
+  border: 1px solid #D8B36A;
+  border-radius: 9999px;
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.2));
+  transition: all 0.3s ease-in-out;
+  overflow: visible;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.librarian-uiverse-btn:hover {
+  border: 1px solid #ffeaa7;
+  color: #050608;
+  background: linear-gradient(
+    85deg,
+    #D8B36A,
+    #ffeaa7,
+    #c29c47,
+    #ffeaa7,
+    #D8B36A
+  );
+  background-size: 200% auto;
+  animation: librarian-wind 2s ease-in-out infinite;
+}
+
+@keyframes librarian-wind {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.librarian-uiverse-btn .icon-1 {
+  position: absolute;
+  top: -10px;
+  right: 15px;
+  width: 14px;
+  height: 14px;
+  color: #ffeaa7;
+  transform-origin: 0 0;
+  transform: rotate(10deg);
+  transition: all 0.5s ease-in-out;
+  pointer-events: none;
+}
+
+.librarian-uiverse-btn:hover .icon-1 {
+  animation: librarian-slay-1 3s cubic-bezier(0.52, 0, 0.58, 1) infinite;
+}
+
+@keyframes librarian-slay-1 {
+  0%, 100% {
+    transform: rotate(10deg) scale(1);
+  }
+  50% {
+    transform: rotate(-15deg) scale(1.2);
+  }
+}
+
+.librarian-uiverse-btn .icon-2 {
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 10px;
+  height: 10px;
+  color: #D8B36A;
+  transform-origin: 50% 0;
+  transform: rotate(5deg);
+  transition: all 1s ease-in-out;
+  pointer-events: none;
+}
+
+.librarian-uiverse-btn:hover .icon-2 {
+  animation: librarian-slay-2 3s cubic-bezier(0.52, 0, 0.58, 1) 0.5s infinite;
+}
+
+@keyframes librarian-slay-2 {
+  0%, 100% {
+    transform: rotate(5deg) scale(1);
+  }
+  50% {
+    transform: rotate(20deg) scale(1.1);
+  }
+}
+
+.librarian-uiverse-btn .icon-3 {
+  position: absolute;
+  bottom: -8px;
+  left: 45%;
+  width: 12px;
+  height: 12px;
+  color: #ffeaa7;
+  transform-origin: 50% 0;
+  transform: rotate(-5deg);
+  transition: all 1s ease-in-out;
+  pointer-events: none;
+}
+
+.librarian-uiverse-btn:hover .icon-3 {
+  animation: librarian-slay-3 2.5s cubic-bezier(0.52, 0, 0.58, 1) 0.8s infinite;
+}
+
+@keyframes librarian-slay-3 {
+  0%, 100% {
+    transform: rotate(-5deg) scale(1);
+  }
+  50% {
+    transform: rotate(-25deg) scale(1.15);
+  }
+}
+
+
+

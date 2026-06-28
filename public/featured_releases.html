@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELMORA | Featured Releases & Genre Portals</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            mono: ['Fira Code', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              gold: '#D8B36A',
+              lightGold: '#F8E7C5',
+              dark: '#050608',
+              slate: '#F5F8FF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Dark luxurious silk-grain noise texture */
+    .bg-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+    }
+    
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    
+    /* Smooth custom transitions */
+    .transition-premium {
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050608;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(216, 179, 106, 0.2);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(216, 179, 106, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-[#050608] text-[#F5F8FF] font-sans antialiased bg-noise select-none overflow-x-hidden relative min-h-screen">
+
+  <!-- ================= LUXURY BACKGROUND LIGHTING ================= -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- Starfield coordinates -->
+    <div class="absolute inset-0 opacity-25">
+      <div class="absolute top-[15%] left-[10%] w-1 h-1 bg-white rounded-full"></div>
+      <div class="absolute top-[45%] left-[85%] w-0.5 h-0.5 bg-white rounded-full"></div>
+      <div class="absolute top-[70%] left-[25%] w-1.5 h-1.5 bg-[#D8B36A] rounded-full animate-pulse"></div>
+      <div class="absolute bottom-[30%] left-[50%] w-1 h-1 bg-white rounded-full animate-ping"></div>
+    </div>
+    
+    <!-- Deep premium lighting halos -->
+    <div class="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-[#D8B36A] opacity-[0.06] blur-[150px]"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-[#A7D8FF] opacity-[0.05] blur-[150px]"></div>
+    
+    <!-- Flowing Gold Ribbon Path -->
+    <svg width="100%" height="100%" viewBox="0 0 1000 1000" preserveAspectRatio="none" class="absolute inset-0 opacity-[0.12]">
+      <path d="M-100,450 C250,250 350,750 750,450 C950,300 1050,650 1200,450" fill="none" stroke="#F8E7C5" stroke-width="1" class="animate-pulse"></path>
+      <path d="M-100,500 C270,300 330,700 770,500 C930,350 1070,600 1200,500" fill="none" stroke="#D8B36A" stroke-width="0.8" opacity="0.6"></path>
+    </svg>
+  </div>
+
+  <!-- ================= PREMIUM FLOATING NAVIGATION ================= -->
+  <header class="sticky top-0 w-full h-20 bg-[#050608]/75 backdrop-blur-md border-b border-white/5 flex items-center justify-between px-6 md:px-12 z-40">
+    <div class="flex items-center gap-2 cursor-pointer">
+      <div class="relative w-8 h-8 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border border-[#D8B36A]/40 animate-pulse"></div>
+        <div class="w-4 h-[1px] bg-[#D8B36A] transform rotate-45"></div>
+        <div class="w-4 h-[1px] bg-[#D8B36A] transform -rotate-45"></div>
+      </div>
+      <span class="font-display text-[15px] tracking-[0.25em] text-[#F8E7C5] uppercase ml-2 font-medium">
+        VELMORA | BOOKSTORE
+      </span>
+    </div>
+
+    <!-- Desktop Menu Links (Panel 1 Browser Bar) -->
+    <nav class="hidden md:flex items-center gap-8 text-[11px] font-mono tracking-widest uppercase text-slate-400">
+      <a href="#" class="text-[#D8B36A] hover:text-[#F8E7C5] transition-colors font-semibold">Featured Releases</a>
+      <a href="collectors_edition.html" class="hover:text-[#F8E7C5] transition-colors">Collector's Edition</a>
+      <a href="connected_consciousness.html" class="hover:text-[#F8E7C5] transition-colors">Weaver's Circle</a>
+    </nav>
+
+    <!-- Cart Button with Dynamic Badge -->
+    <div class="flex items-center gap-4">
+      <button 
+        id="cart-trigger" 
+        class="relative p-2 rounded-full hover:bg-white/5 border border-white/5 text-slate-300 hover:text-white transition-all"
+        onclick="toggleCartDrawer()"
+      >
+        <i data-lucide="shopping-cart" class="w-4 h-4 text-[#F8E7C5]"></i>
+        <span id="cart-counter" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#D8B36A] text-black text-[9px] font-mono font-bold flex items-center justify-center shadow-lg hidden">0</span>
+      </button>
+
+      <span class="text-[9px] font-mono border border-[#D8B36A]/20 bg-[#D8B36A]/5 text-[#D8B36A] px-3 py-1 rounded hidden sm:inline-block tracking-widest uppercase">
+        REFRACTION LOOP
+      </span>
+    </div>
+  </header>
+
+  <!-- ================= HERO LANDING SECTION ================= -->
+  <section class="min-h-[80vh] flex flex-col justify-center items-center px-6 relative z-10 py-12">
+    <div class="text-center max-w-4xl space-y-6">
+      <div class="flex items-center justify-center gap-2 text-[#D8B36A] text-[11px] font-mono tracking-[0.4em] uppercase">
+        <span class="w-8 h-[1px] bg-[#D8B36A]/50"></span>
+        <span>Fine Literary Refraction</span>
+        <span class="w-8 h-[1px] bg-[#D8B36A]/50"></span>
+      </div>
+      
+      <h1 class="font-serif text-[42px] sm:text-[68px] lg:text-[84px] text-white font-normal leading-none tracking-tight">
+        WHERE LIGHT <br class="hidden sm:inline">
+        <span class="italic font-light text-[#F8E7C5]">BENDS TO STORIES</span>
+      </h1>
+      
+      <p class="text-slate-400 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed font-sans font-light">
+        A luxury digital gallery dedicated to the preservation of cosmic narrative threads, physical heirloom structures, and high-fidelity literary consciousness.
+      </p>
+
+      <div class="pt-6 flex flex-wrap gap-4 justify-center">
+        <a href="#library-section" class="px-8 py-3.5 bg-[#D8B36A] hover:bg-[#F8E7C5] text-black font-display text-xs tracking-[0.2em] font-bold uppercase rounded transition-all shadow-[0_4px_25px_rgba(216,179,106,0.25)] hover:scale-105 duration-300">
+          Enter Library Vault
+        </a>
+        <a href="collectors_edition.html" class="px-8 py-3.5 border border-[#D8B36A]/40 text-[#D8B36A] hover:bg-[#D8B36A]/10 font-display text-xs tracking-[0.2em] uppercase rounded transition-all duration-300">
+          Collector Tiers
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GENRE PORTALS & FEATURED GRID ================= -->
+  <section id="library-section" class="py-24 px-6 md:px-12 max-w-7xl mx-auto relative z-10 border-t border-white/5">
+    
+    <!-- Title and Interactive Filter Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16">
+      <div class="space-y-2">
+        <span class="text-[10px] font-mono tracking-[0.3em] text-[#D8B36A] uppercase block">
+          Curated Literature Vaults
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-white font-normal tracking-wide uppercase">
+          Featured Releases
+        </h2>
+      </div>
+      
+      <!-- Genre Selection Toggles -->
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-widest">
+        <button id="filter-all" onclick="filterGenre('all')" class="px-4 py-2 border rounded transition-all duration-300 bg-[#D8B36A] border-[#D8B36A] text-black font-bold">
+          All Orbits
+        </button>
+        <button id="filter-celestial" onclick="filterGenre('celestial')" class="px-4 py-2 border border-white/10 rounded transition-all duration-300 hover:border-[#D8B36A]/50 hover:text-white text-slate-400">
+          Celestial
+        </button>
+        <button id="filter-quantum" onclick="filterGenre('quantum')" class="px-4 py-2 border border-white/10 rounded transition-all duration-300 hover:border-[#D8B36A]/50 hover:text-white text-slate-400">
+          Quantum
+        </button>
+        <button id="filter-philosophy" onclick="filterGenre('philosophy')" class="px-4 py-2 border border-white/10 rounded transition-all duration-300 hover:border-[#D8B36A]/50 hover:text-white text-slate-400">
+          Philosophy
+        </button>
+      </div>
+    </div>
+
+    <!-- 3D Interactive Books Grid -->
+    <div id="books-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      
+      <!-- Book 1 -->
+      <div class="book-card bg-[#050608]/40 border border-white/5 rounded-2xl p-6 flex flex-col justify-between transition-all duration-500 hover:border-[#D8B36A]/30 group relative overflow-hidden" data-genre="celestial">
+        <div class="space-y-6">
+          <!-- 3D Book canvas -->
+          <div class="perspective-1200 w-full h-64 flex items-center justify-center">
+            <div class="w-40 h-56 relative preserve-3d transition-premium duration-700 transform hover:rotate-y-12 shadow-2xl">
+              <!-- Book Spine -->
+              <div class="absolute left-0 top-0 bottom-0 w-4 bg-[#1e1511] origin-left transform rotate-y-90 border-r border-black/40"></div>
+              <!-- Book Cover -->
+              <div class="absolute inset-0 bg-gradient-to-tr from-[#1b1e2a] to-[#2c3248] rounded-r border-r-2 border-[#D8B36A]/40 flex flex-col justify-between p-4 shadow-[5px_5px_15px_rgba(0,0,0,0.6)]">
+                <span class="text-[8px] font-mono text-[#D8B36A] tracking-widest uppercase">Celestial</span>
+                <div class="space-y-1">
+                  <h4 class="font-serif text-xs text-white leading-tight">Whispers of the Starry Night</h4>
+                  <p class="text-[8px] text-slate-400">Valeria Sterling</p>
+                </div>
+                <div class="w-6 h-6 border border-[#D8B36A]/30 rounded-full flex items-center justify-center self-end">
+                  <i data-lucide="compass" class="w-3 h-3 text-[#D8B36A]"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Book Metadata Info -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
+              <span>VOL. 01 / VIII</span>
+              <span class="text-[#D8B36A] font-semibold">95.2 Refractions</span>
+            </div>
+            <h3 class="font-serif text-lg text-white font-medium group-hover:text-[#F8E7C5] transition-colors leading-tight">
+              Whispers of the Starry Night
+            </h3>
+            <p class="text-xs text-slate-400 font-sans italic leading-relaxed">
+              "A delicate calculation of stellar alignments."
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-white/5 mt-6 flex items-center justify-between">
+          <span class="text-[#F8E7C5] font-mono text-sm font-semibold">$124.00</span>
+          <button onclick="addToCart('Whispers of the Starry Night', 124.00)" class="px-4 py-1.5 bg-white/5 hover:bg-[#D8B36A] text-[#D8B36A] hover:text-black border border-[#D8B36A]/20 hover:border-transparent rounded font-mono text-[9px] tracking-widest uppercase transition-all duration-300">
+            Trace Thread
+          </button>
+        </div>
+      </div>
+
+      <!-- Book 2 -->
+      <div class="book-card bg-[#050608]/40 border border-white/5 rounded-2xl p-6 flex flex-col justify-between transition-all duration-500 hover:border-[#D8B36A]/30 group relative overflow-hidden" data-genre="quantum">
+        <div class="space-y-6">
+          <div class="perspective-1200 w-full h-64 flex items-center justify-center">
+            <div class="w-40 h-56 relative preserve-3d transition-premium duration-700 transform hover:rotate-y-12 shadow-2xl">
+              <div class="absolute left-0 top-0 bottom-0 w-4 bg-[#0a1c12] origin-left transform rotate-y-90 border-r border-black/40"></div>
+              <div class="absolute inset-0 bg-gradient-to-tr from-[#0a181c] to-[#12282c] rounded-r border-r-2 border-[#D8B36A]/40 flex flex-col justify-between p-4 shadow-[5px_5px_15px_rgba(0,0,0,0.6)]">
+                <span class="text-[8px] font-mono text-[#D8B36A] tracking-widest uppercase">Quantum</span>
+                <div class="space-y-1">
+                  <h4 class="font-serif text-xs text-white leading-tight">The Midnight Clock</h4>
+                  <p class="text-[8px] text-slate-400">Arthur Vance</p>
+                </div>
+                <div class="w-6 h-6 border border-[#D8B36A]/30 rounded-full flex items-center justify-center self-end">
+                  <i data-lucide="clock" class="w-3 h-3 text-[#D8B36A]"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
+              <span>VOL. 02 / III</span>
+              <span class="text-[#D8B36A] font-semibold">104.0 Refractions</span>
+            </div>
+            <h3 class="font-serif text-lg text-white font-medium group-hover:text-[#F8E7C5] transition-colors leading-tight">
+              The Midnight Clock
+            </h3>
+            <p class="text-xs text-slate-400 font-sans italic leading-relaxed">
+              "Chronological distortions structured in elegant text loops."
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-white/5 mt-6 flex items-center justify-between">
+          <span class="text-[#F8E7C5] font-mono text-sm font-semibold">$145.00</span>
+          <button onclick="addToCart('The Midnight Clock', 145.00)" class="px-4 py-1.5 bg-white/5 hover:bg-[#D8B36A] text-[#D8B36A] hover:text-black border border-[#D8B36A]/20 hover:border-transparent rounded font-mono text-[9px] tracking-widest uppercase transition-all duration-300">
+            Trace Thread
+          </button>
+        </div>
+      </div>
+
+      <!-- Book 3 -->
+      <div class="book-card bg-[#050608]/40 border border-white/5 rounded-2xl p-6 flex flex-col justify-between transition-all duration-500 hover:border-[#D8B36A]/30 group relative overflow-hidden" data-genre="celestial">
+        <div class="space-y-6">
+          <div class="perspective-1200 w-full h-64 flex items-center justify-center">
+            <div class="w-40 h-56 relative preserve-3d transition-premium duration-700 transform hover:rotate-y-12 shadow-2xl">
+              <div class="absolute left-0 top-0 bottom-0 w-4 bg-[#23152a] origin-left transform rotate-y-90 border-r border-black/40"></div>
+              <div class="absolute inset-0 bg-gradient-to-tr from-[#1f1025] to-[#341b3e] rounded-r border-r-2 border-[#D8B36A]/40 flex flex-col justify-between p-4 shadow-[5px_5px_15px_rgba(0,0,0,0.6)]">
+                <span class="text-[8px] font-mono text-[#D8B36A] tracking-widest uppercase">Celestial</span>
+                <div class="space-y-1">
+                  <h4 class="font-serif text-xs text-white leading-tight">Chrono Shift</h4>
+                  <p class="text-[8px] text-slate-400">Kaelen Mercer</p>
+                </div>
+                <div class="w-6 h-6 border border-[#D8B36A]/30 rounded-full flex items-center justify-center self-end">
+                  <i data-lucide="infinity" class="w-3 h-3 text-[#D8B36A]"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
+              <span>VOL. 05 / IX</span>
+              <span class="text-[#D8B36A] font-semibold">88.5 Refractions</span>
+            </div>
+            <h3 class="font-serif text-lg text-white font-medium group-hover:text-[#F8E7C5] transition-colors leading-tight">
+              Chrono Shift
+            </h3>
+            <p class="text-xs text-slate-400 font-sans italic leading-relaxed">
+              "Mapping parallel threads across space coordinates."
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-white/5 mt-6 flex items-center justify-between">
+          <span class="text-[#F8E7C5] font-mono text-sm font-semibold">$112.00</span>
+          <button onclick="addToCart('Chrono Shift', 112.00)" class="px-4 py-1.5 bg-white/5 hover:bg-[#D8B36A] text-[#D8B36A] hover:text-black border border-[#D8B36A]/20 hover:border-transparent rounded font-mono text-[9px] tracking-widest uppercase transition-all duration-300">
+            Trace Thread
+          </button>
+        </div>
+      </div>
+
+      <!-- Book 4 -->
+      <div class="book-card bg-[#050608]/40 border border-white/5 rounded-2xl p-6 flex flex-col justify-between transition-all duration-500 hover:border-[#D8B36A]/30 group relative overflow-hidden" data-genre="philosophy">
+        <div class="space-y-6">
+          <div class="perspective-1200 w-full h-64 flex items-center justify-center">
+            <div class="w-40 h-56 relative preserve-3d transition-premium duration-700 transform hover:rotate-y-12 shadow-2xl">
+              <div class="absolute left-0 top-0 bottom-0 w-4 bg-[#1f1e1a] origin-left transform rotate-y-90 border-r border-black/40"></div>
+              <div class="absolute inset-0 bg-gradient-to-tr from-[#161a1d] to-[#252a30] rounded-r border-r-2 border-[#D8B36A]/40 flex flex-col justify-between p-4 shadow-[5px_5px_15px_rgba(0,0,0,0.6)]">
+                <span class="text-[8px] font-mono text-[#D8B36A] tracking-widest uppercase">Philosophy</span>
+                <div class="space-y-1">
+                  <h4 class="font-serif text-xs text-white leading-tight">Philosophy of the Wave</h4>
+                  <p class="text-[8px] text-slate-400">Zeno Aurelius</p>
+                </div>
+                <div class="w-6 h-6 border border-[#D8B36A]/30 rounded-full flex items-center justify-center self-end">
+                  <i data-lucide="waves" class="w-3 h-3 text-[#D8B36A]"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
+              <span>VOL. 03 / IV</span>
+              <span class="text-[#D8B36A] font-semibold">120.0 Refractions</span>
+            </div>
+            <h3 class="font-serif text-lg text-white font-medium group-hover:text-[#F8E7C5] transition-colors leading-tight">
+              Philosophy of the Wave
+            </h3>
+            <p class="text-xs text-slate-400 font-sans italic leading-relaxed">
+              "Fluid resilience calculated inside the physical canvas."
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-white/5 mt-6 flex items-center justify-between">
+          <span class="text-[#F8E7C5] font-mono text-sm font-semibold">$158.00</span>
+          <button onclick="addToCart('Philosophy of the Wave', 158.00)" class="px-4 py-1.5 bg-white/5 hover:bg-[#D8B36A] text-[#D8B36A] hover:text-black border border-[#D8B36A]/20 hover:border-transparent rounded font-mono text-[9px] tracking-widest uppercase transition-all duration-300">
+            Trace Thread
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= LUXURY CART DRAWER ================= -->
+  <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full sm:w-96 bg-[#050608]/95 backdrop-blur-lg border-l border-white/10 z-50 transform translate-x-full transition-transform duration-500 ease-out flex flex-col justify-between shadow-2xl">
+    <div class="p-6 overflow-y-auto flex-1">
+      <div class="flex justify-between items-center pb-6 border-b border-white/5">
+        <h3 class="font-serif text-xl text-white">Refraction Thread</h3>
+        <button onclick="toggleCartDrawer()" class="p-2 hover:bg-white/5 rounded-full text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="cart-items" class="py-6 space-y-4 text-center text-slate-500 font-light text-xs">
+        Your dynamic thread is completely unmapped. Choose a volume to trace.
+      </div>
+    </div>
+
+    <!-- Summary & Dynamic Pricing Module -->
+    <div class="p-6 border-t border-white/5 space-y-4 bg-black/40">
+      <div class="flex justify-between font-mono text-[10px] uppercase text-slate-400 tracking-wider">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <div class="flex justify-between font-mono text-[10px] uppercase text-slate-400 tracking-wider">
+        <span>Quantum Shipping</span>
+        <span class="text-emerald-400 font-semibold">Complimentary</span>
+      </div>
+      <div class="flex justify-between border-t border-white/5 pt-4 font-serif text-base text-white">
+        <span>Refracted Total</span>
+        <span id="cart-total" class="text-[#D8B36A]">$0.00</span>
+      </div>
+
+      <button onclick="checkout()" class="w-full py-3.5 bg-[#D8B36A] hover:bg-[#F8E7C5] text-black font-display text-xs tracking-widest font-bold uppercase rounded transition-all">
+        Lock Coordinates & Purchase
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-white/5 bg-black/40 py-12 px-6 mt-24 relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6 text-[10px] font-mono text-slate-500 uppercase tracking-widest">
+      <div>© 2026 Velmora Bookshop. All rights reserved in starlight orbits.</div>
+      <div class="flex gap-4">
+        <span>STATIONS: ACTIVE</span>
+        <span>SECURITY: ENCRYPTED</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Lucide Icons initialization
+    lucide.createIcons();
+
+    // State
+    let cart = [];
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.toggle('translate-x-full');
+    }
+
+    function addToCart(name, price) {
+      const index = cart.findIndex(item => item.name === name);
+      if (index > -1) {
+        cart[index].qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      renderCart();
+      // Auto open drawer
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    }
+
+    function renderCart() {
+      const itemsContainer = document.getElementById('cart-items');
+      const counterBadge = document.getElementById('cart-counter');
+      
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = 'Your dynamic thread is completely unmapped. Choose a volume to trace.';
+        counterBadge.classList.add('hidden');
+        document.getElementById('cart-subtotal').innerText = '$0.00';
+        document.getElementById('cart-total').innerText = '$0.00';
+        return;
+      }
+
+      // Update badge
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      counterBadge.innerText = totalQty;
+      counterBadge.classList.remove('hidden');
+
+      let subtotal = 0;
+      itemsContainer.innerHTML = cart.map((item, idx) => {
+        subtotal += item.price * item.qty;
+        return `
+          <div class="flex justify-between items-center text-left bg-white/[0.02] border border-white/5 p-3 rounded-lg">
+            <div>
+              <p class="text-white font-serif text-xs font-semibold uppercase">${item.name}</p>
+              <p class="text-slate-500 font-mono text-[9px] mt-1">$${item.price.toFixed(2)} x ${item.qty}</p>
+            </div>
+            <button onclick="removeFromCart(${idx})" class="p-1 hover:bg-white/5 text-red-400 rounded">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+      document.getElementById('cart-total').innerText = `$${subtotal.toFixed(2)}`;
+      lucide.createIcons();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function filterGenre(genre) {
+      // Toggle active states on filters
+      ['all', 'celestial', 'quantum', 'philosophy'].forEach(item => {
+        const btn = document.getElementById(`filter-${item}`);
+        if (item === genre) {
+          btn.className = 'px-4 py-2 border rounded transition-all duration-300 bg-[#D8B36A] border-[#D8B36A] text-black font-bold';
+        } else {
+          btn.className = 'px-4 py-2 border border-white/10 rounded transition-all duration-300 hover:border-[#D8B36A]/50 hover:text-white text-slate-400';
+        }
+      });
+
+      // Filter books
+      const cards = document.querySelectorAll('.book-card');
+      cards.forEach(card => {
+        if (genre === 'all' || card.dataset.genre === genre) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+      alert("Journey secured! Your coordinates have been aligned and checkout successfully processed.");
+      cart = [];
+      renderCart();
+      toggleCartDrawer();
+    }
+  </script>
+</body>
+</html>

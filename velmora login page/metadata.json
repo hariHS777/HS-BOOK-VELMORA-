@@ -1,0 +1,6 @@
+{
+  "name": "Velmora Bookstore Login",
+  "description": "An elegant, highly polished login page for Velmora Book Store, featuring social media authentication and a multi-step password recovery flow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Velmora",
+  "description": "An exclusive, cinematic luxury landing page for Velmora. Experience a digital archive of stories and authors with floating particles, immersive ambient soundscapes, and interactive 3D elements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
